@@ -1,6 +1,3 @@
-![MirukenLogo](images/miruken-wide.png)
-[[https://github.com/username/repository/blob/master/img/octocat.png|alt=octocat]]
- Contact a human
-
+![MirukenLogo](https://raw.githubusercontent.com/wiki/miruken/MirukenJS/images/miruken-wide.png)
 
 #Welcome to the MirukenJS wiki!
