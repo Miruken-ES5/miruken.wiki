@@ -1,4 +1,3 @@
-#CallbackHandler
 **Namespace**
 >miruken.callback 
 
