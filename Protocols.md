@@ -3,7 +3,7 @@
 
 A **Protocol** describes a set of expected behavior.  Protocols declarations are independent of any class and only receive implementations when **adopted** by a specific class.
 
-The concept of a Protocol is inspired by protocols in Objective-C and is loosely comparable to interfaces in C# or Java.
+The concept of Protocols was inspired by Objective-C and is loosely comparable to interfaces in C# or Java.
 
 I say protocols are loosly comparable to interfaces because unlike interfaces, members of a Protocol are optional. Classes are not required to implement all the members of a Protocol.  In fact, implementations of a Protocol can be spread across many classes.
 
