@@ -80,31 +80,22 @@ describe("Protocols with getter and setter properties", () => {
 ```
 #StrictProtocol
 
-StrictProtocols have a very simular bevahior to Protocols, 
-but give you more control over which CallbackHandlers are given a chance to handle the method call.
-Only CallbackHandlers that explicitly implement the StrictProtocol will be given a chance to handle the method call.
-A CallbackHandler can explicitly implement a Protocol by passing it in to the extend method before the object literal
-that defines the behavior.
+StrictProtocols restrict invocations to implementations conforming to the StrictProtocol.  In other words, calling a member of StrictProtocol with only succeed if both the name of the member matches and the class adopted the StrictProtocol.
 
 Here is a new Loggin Protocol and this time it extends from StrictProtocol.
 
 ```JavaScript
-let Logging = StrictProtocol.extend({
-        debug(message) {}
+const Logging = StrictProtocol.extend({
+    debug(message) {}
 });
-```
 
-It can only be implemented by CallbackHandlers that explicitly handle the Logging Protocol.
-
-```
-let ObservableLoggingHandler = CallbackHandler.extend(Logging, {
+const ObservableLoggingHandler = Base.extend(Logging, {
     debug(message) {
-            debugCalled = true;
+        debugCalled = true;
     }
 });   
 
-Logging.adoptedBy(ObservableLoggingHandler)
-    .should.be.true;
+Logging.adoptedBy(ObservableLoggingHandler).should.be.true;
 ```
 
 ##Benefits of Protocols
