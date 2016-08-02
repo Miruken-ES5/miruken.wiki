@@ -1,7 +1,7 @@
 **Namespace**
 >miruken
 
-A Protocol describes a set of expected behavior.  Protocols declarations are independent of any class and only receive implementations when adopted by a specific class.
+A **Protocol** describes a set of expected behavior.  Protocols declarations are independent of any class and only receive implementations when **adopted** by a specific class.
 
 The concept of a Protocol is inspired by protocols in Objective-C and is loosely comparable to interfaces in C# or Java.
 
