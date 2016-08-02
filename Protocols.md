@@ -30,7 +30,7 @@ let ObservableLoggingHandler = Base.extend(Logging, {
 });  
 ```
 
-In addition to representing a contract, Protocols are first class objects with behavior of their own.  Protocols work in conjunction with a Delegate to provide a flexible layer of indirection where the "magic" can happen.
+In addition to representing a contract, Protocols are first class objects with behavior of their own.  Protocols work in conjunction with a Delegate to provide a flexible layer of indirection allowing the "magic" can happen.
 
 For example, here I am passing an instance of the ObservableLoggingHandler, into the Logging Protocol
 and when the debug method is called on the protocol
@@ -40,68 +40,12 @@ the debug method on ObservableLoggingHandler will be called.
 const handler = new ObservableLoggingHandler();
 Logging(handler).debug("message");
 ```
-Notice that ObservableLoggingHandler does not explicitly implement the Logging Protocol.
-It is simply a CallbackHandler with a debug method.
-It was chosen to handle the call to debug because Miruken matches
-Protocol methods based on the method name.
-
-Obviously, this is a very simple example so it may be easy to miss how powerful Protocols and CallbackHandlers really are.
-In real life applications, CallbackHandlers are added to Contexts that contain many different CallbackHandlers and then contexts are passed into the protocols.
-
-```JavaScript
-var context = new Context();
-context.addHandler(new ObservableLoggingHandler());
-Logging(context).debug("message");
-
-```
 
 ##Properties
 
-###$properties
-
-Properties work similarly to methods.  First define a Protocol with properties.
-
-```JavaScript
-let Logging  = Protocol.extend({
-    $properties: {
-        level: null
-    }
-});
-```
-
-and then create a CallbackHandler that implements the properties.
-
-```JavaScript
-let LoggingHandler = CallbackHandler.extend(Logging, {
-    $properties: {
-        level: "debug" 
-    }
-});
-```
-
-Now we can use unit tests to test that the properties work as expected.
-
-```JavaScript
-describe("Protocols with properties", () => {
-    let handler = new LoggingHandler();
-
-    it("returns the property value", () => {
-        Logging(handler).level
-            .should.equal("debug");
-    });
-
-    it("sets and returns values", () => {
-        Logging(handler).level = "error";
-
-        Logging(handler).level
-            .should.equal("error");
-    });
-});
-```
-
 ###getters and setters
 
-Protocols also support properties using getter and setter methods.
+Protocols also support properties using standard getter and setter methods.
 
 ```JavaScript
 let Logging  = Protocol.extend({
@@ -110,7 +54,7 @@ let Logging  = Protocol.extend({
 });
 
 let logLevel = "debug";
-let LoggingHandler = CallbackHandler.extend(Logging, {
+let LoggingHandler = Base.extend(Logging, {
     get level() { return logLevel; },
     set level(value) { logLevel = value; }
 });
