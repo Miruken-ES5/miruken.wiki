@@ -30,15 +30,14 @@ let ObservableLoggingHandler = Base.extend(Logging, {
 });  
 ```
 
-To execute a method on a Protocol you need to pass a Delegate into the Protocol 
-and then call the method.
+In addition to representing a contract, Protocols are first class objects with behavior of their own.  Protocols work in conjunction with a Delegate to provide a flexible layer of indirection where the "magic" can happen.
 
 For example, here I am passing an instance of the ObservableLoggingHandler, into the Logging Protocol
 and when the debug method is called on the protocol
 the debug method on ObservableLoggingHandler will be called.
 
 ```JavaScript
-let handler = new ObservableLoggingHandler();
+const handler = new ObservableLoggingHandler();
 Logging(handler).debug("message");
 ```
 Notice that ObservableLoggingHandler does not explicitly implement the Logging Protocol.
