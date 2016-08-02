@@ -1,33 +1,31 @@
 **Namespace**
 >miruken
 
-A Protocol describes a set of expected methods and properties.  Protocols are only definitions.
-The actual implementation is done in CallbackHandlers.
+A Protocol describes a set of expected behavior.  Protocols declarations are independent of any class and only receive implementations when adopted by a specific class.
 
 The concept of a Protocol is inspired by protocols in Objective-C and is loosely comparable to interfaces in C# or Java.
 
-I say protocols are loosly comparable to interfaces because in Miruken CallbackHandlers are not required to implement all the members of a Protocol.
-CallbackHandlers can implement one or more functions from the Protocal and the full implementation can be spread across many objects.
+I say protocols are loosly comparable to interfaces because unlike interfaces, members of a Protocol are optional. Classes are not required to implement all the members of a Protocol.  In fact, implementations of a Protocol can be spread across many classes.
 
 
 ##Methods
 As an example lets create a Logging Protocol with a debug method.
 
 ```JavaScript
-let Logging = Protocol.extend({
+const Logging = Protocol.extend({
     debug(message) {}
 });
 ```
 
-Parameters included in the Protocol definition are not actually used, but are very helpful in describing how the Protocol should be called.
+Parameters included in the Protocol definitions are not actually used, but are very helpful in describing how the member should be called.
 
-Now lets implement the Logging Protocol using a [CallbackHandler](CallbackHandler.md)
+Now lets adopt the Logging Protocol by a class
 
 ```JavaScript
 let debugCalled = false;
-let ObservableLoggingHandler = CallbackHandler.extend({
+let ObservableLoggingHandler = Base.extend(Logging, {
     debug(message) {
-            debugCalled = true;
+        debugCalled = true;
     }
 });  
 ```
@@ -230,4 +228,3 @@ Returns true if the object implements the Protocol.
 ObservableLoggingHandler.conformsTo(Logging)
     .should.be.true;
 ```
-
